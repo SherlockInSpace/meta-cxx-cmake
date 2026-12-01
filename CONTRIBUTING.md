@@ -26,6 +26,11 @@ How changes land in this layer and how releases are made.
   `git ls-remote <repo> 'refs/tags/vX.Y.Z^{}' refs/tags/vX.Y.Z` instead of
   copying it, and recompute `LIC_FILES_CHKSUM` (`md5sum LICENSE` at the tag)
   whenever `SRCREV` moves.
+- The templates now release only their placeholders on `main`; their
+  examples are commits on `example` branches, which are rebased and never
+  tagged. Moving a recipe past util `v0.3.0` or app `v0.1.0` therefore means
+  a `SRCREV` on `example` with `nobranch=1` in place of `tag=`, since the
+  next rebase leaves that commit off the branch.
 - util and the app move together. The app asks `find_package` for a util
   version, and util's package version file accepts only the same minor
   version.

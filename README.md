@@ -6,7 +6,8 @@ Yocto layer for the cxx-cmake template family.
 
 This layer provides:
 
-- recipes for the [cxx-cmake library template](https://github.com/SherlockInSpace/cxx-cmake-library)
+- recipes for the examples of the
+  [cxx-cmake library template](https://github.com/SherlockInSpace/cxx-cmake-library)
   and the cxx-cmake application template, and
 - [kas](https://kas.readthedocs.io/) configuration files for building them.
 
@@ -14,20 +15,20 @@ It targets Yocto Project 6.0 (`wrynose`).
 
 ## Recipes
 
-- `recipes-libs/util/util_git.bb` builds the library template (`util`) at
-  a release tag, now `v0.3.0`. `util` gets the versioned `libutil.so.*`;
-  `util-dev` gets the headers under `include/util/`, the `libutil.so`
-  link and the CMake package under `lib/cmake/util/`. The recipe adds no
-  packaging rules of its own, so a QA failure points at the library.
-  With `ptest` in `DISTRO_FEATURES`, `util-ptest` holds the unit test
-  binary and `run-ptest`; it runs on hardware with `ptest-runner util`,
-  never under QEMU.
+- `recipes-libs/util/util_git.bb` builds the library template's example,
+  `util`, at `v0.3.0`, the library's last release that was the example.
+  `util` gets the versioned `libutil.so.*`; `util-dev` gets the headers
+  under `include/util/`, the `libutil.so` link and the CMake package under
+  `lib/cmake/util/`. The recipe adds no packaging rules of its own, so a
+  QA failure points at the library. With `ptest` in `DISTRO_FEATURES`,
+  `util-ptest` holds the unit test binary and `run-ptest`; it runs on
+  hardware with `ptest-runner util`, never under QEMU.
 - `recipes-apps/cxx-cmake-app/cxx-cmake-app_git.bb` builds the application
-  template at a release tag, now `v0.1.0`, against `util` and meta-oe's
-  `spdlog`. It installs one binary, `/usr/bin/app`. The app's tests are not
-  built. Its `tracy` option builds it with Tracy zones; it is off by
-  default, and `kas/app-tracy.yml` or this line in `local.conf` turns it
-  on:
+  template's example at `v0.1.0`, likewise its last example release,
+  against `util` and meta-oe's `spdlog`. It installs one binary,
+  `/usr/bin/app`. The app's tests are not built. Its `tracy` option builds
+  it with Tracy zones; it is off by default, and `kas/app-tracy.yml` or
+  this line in `local.conf` turns it on:
 
   ```
   PACKAGECONFIG:append:pn-cxx-cmake-app = " tracy"
